@@ -22,7 +22,11 @@ const isHome = computed(() => route.path === '/')
         </NuxtLink>
       </p>
       <p>© 2022 to present {{ site.name }}. All rights reserved.</p>
+      <NuxtLink to="/privacy" class="inline-flex min-h-11 items-center">
+        Privacy
+      </NuxtLink>
     </footer>
+    <AnalyticsConsent v-if="route.path !== '/privacy'" />
   </div>
 </template>
 
