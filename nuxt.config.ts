@@ -159,7 +159,8 @@ export default defineNuxtConfig({
         name: 'Overused Grotesk',
         src: '/fonts/overused-grotesk-variable.woff2',
         weight: [300, 900],
-        style: 'oblique -10deg 0deg',
+        // OG templates request normal faces, so register the upright variable font.
+        style: 'normal',
         display: 'swap',
         global: true,
         preload: true,
@@ -308,12 +309,12 @@ export default defineNuxtConfig({
     // for the traffic and backlinks that still land on them. Prerendered, each
     // becomes a static refresh page that answers 200, so only the Worker can
     // send the 301.
-    '/hire': { redirect: { to: '/', statusCode: 301 }, prerender: false },
-    '/meet': { redirect: { to: '/', statusCode: 301 }, prerender: false },
+    '/hire': { redirect: { to: '/', status: 301 }, prerender: false },
+    '/meet': { redirect: { to: '/', status: 301 }, prerender: false },
     // Removed pages that external sites still link to. Each redirects to the
     // project the page described, so the link keeps its meaning.
-    '/blog/building-unlighthouse': { redirect: { to: 'https://unlighthouse.dev/', statusCode: 301 }, prerender: false },
-    '/export-blockfolio': { redirect: { to: 'https://github.com/harlan-zw/blockfolio-php', statusCode: 301 }, prerender: false },
+    '/blog/building-unlighthouse': { redirect: { to: 'https://unlighthouse.dev/', status: 301 }, prerender: false },
+    '/export-blockfolio': { redirect: { to: 'https://github.com/harlan-zw/blockfolio-php', status: 301 }, prerender: false },
     '/sponsors': { prerender: false },
     '/experimental': { prerender: false, robots: false, streaming: true },
   },
