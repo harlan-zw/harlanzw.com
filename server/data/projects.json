@@ -60,6 +60,11 @@
       "name": "Tools",
       "projects": [
         {
+          "name": "skilld",
+          "repo": "skilld-dev/skilld",
+          "icon": "lucide:sparkles"
+        },
+        {
           "name": "Unlighthouse",
           "repo": "harlan-zw/unlighthouse",
           "icon": "logos:lighthouse"
