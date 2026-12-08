@@ -174,10 +174,10 @@ allowBuilds:
 
 catalog:
   '@antfu/eslint-config': ^9.5.1
-  '@cloudflare/workers-types': 5.20261201.1
+  '@cloudflare/workers-types': 5.20261205.1
   '@harlan-zw/comark-content': 0.2.3
   '@harlan-zw/nuxt-checkin': 0.4.1
-  '@harlan-zw/nuxt-cloudflare': 0.6.2
+  '@harlan-zw/nuxt-cloudflare': 0.6.3
   '@harlan-zw/nuxt-dx': 0.3.0
   '@harlan-zw/nuxt-github-sponsors': 0.2.1
   '@harlan-zw/nuxt-sentry': 0.3.2
@@ -186,14 +186,14 @@ catalog:
   '@iconify-json/ic': ^1.2.4
   '@iconify-json/line-md': ^1.2.16
   '@iconify-json/logos': ^1.2.21
-  '@iconify-json/lucide': ^1.2.163
+  '@iconify-json/lucide': ^1.2.165
   '@iconify-json/noto': ^1.2.10
-  '@iconify-json/simple-icons': ^1.2.105
-  '@iconify-json/vscode-icons': ^1.2.103
+  '@iconify-json/simple-icons': ^1.2.106
+  '@iconify-json/vscode-icons': ^1.2.105
   '@nuxt/a11y': 1.0.0-alpha.1
   '@nuxt/devtools': 3.4.4
   '@nuxt/fonts': ^1.2.2
-  '@nuxt/icon': ^2.6.4
+  '@nuxt/icon': ^2.6.5
   '@nuxt/image': ^2.2.1
   '@nuxt/test-utils': ^4.4.0
   '@nuxt/ui': ^4.13.1
@@ -203,7 +203,7 @@ catalog:
   '@sentry/nuxt': ^11.22.0
   '@takumi-rs/core': ^2.22.1
   '@takumi-rs/wasm': ^2.22.1
-  '@tiptap/y-tiptap': ^3.3.1
+  '@tiptap/y-tiptap': ^3.3.2
   '@types/node': ^26.6.11
   '@vueuse/core': ^15.1.0
   '@vueuse/nuxt': ^15.1.0
@@ -221,13 +221,13 @@ catalog:
   nuxt: 4.7.1
   ofetch: ^1.5.1
   playwright-core: ^1.65.2
-  shiki: ^4.6.0
+  shiki: ^4.6.1
   # Vue tooling and typescript-eslint do not support TypeScript 7 yet.
   typescript: ^6.0.3
   # OG Image 7.0 uses the Unstorage 1 API.
   unstorage: ^1.17.6
   vitest: ^5.1.2
-  vue-tsc: 3.3.14
+  vue-tsc: 3.4.1
   wrangler: ^4.151.3
   y-protocols: ^1.0.7
   yjs: ^13.6.33
