@@ -33,9 +33,27 @@ const date = (at: number) => new Date(at).toLocaleDateString('en-AU', { day: 'nu
 
 <template>
   <section ref="section" class="not-prose my-8 border-y border-default py-5" aria-label="Five-year homelab cost projection">
-    <p class="text-sm text-muted">
-      Five-year scenario · AUD
-    </p>
+    <header class="flex items-center">
+      <p class="text-sm text-muted">
+        Five-year scenario · AUD
+      </p>
+      <UPopover>
+        <UButton icon="i-lucide-info" color="neutral" variant="ghost" size="xl" aria-label="About this projection" />
+        <template #content>
+          <div class="max-w-72 space-y-2 p-4 text-sm text-muted">
+            <p v-if="rate">
+              Based on {{ Math.round(rate.minutesPerDay).toLocaleString() }} minutes/day from {{ date(rate.start) }} to {{ date(rate.end) }} UTC.
+            </p>
+            <p>
+              This scenario assumes the same job runtime on GitHub. Workload, prices, and exchange rate stay constant for five years.
+            </p>
+            <p>
+              It charges the full hardware purchase and whole-machine power to CI. It excludes repairs, upgrades, resale value, and my time. Public work reduces the billable share.
+            </p>
+          </div>
+        </template>
+      </UPopover>
+    </header>
     <template v-if="result">
       <p class="my-2 text-3xl font-semibold text-highlighted tabular-nums">
         {{ aud(Math.abs(result.fiveYearNetAud)) }} <span class="text-base font-normal">{{ result.fiveYearNetAud >= 0 ? 'estimated savings' : 'more than hosted CI' }}</span>
@@ -90,10 +108,6 @@ const date = (at: number) => new Date(at).toLocaleDateString('en-AU', { day: 'nu
         <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions" class="text-primary underline">2,000 included minutes</a> and all work eligible for billing. Replace these with your plan and measured power.
       </p>
     </details>
-    <p v-if="rate" class="mt-4 text-sm leading-relaxed text-muted">
-      Based on {{ Math.round(rate.minutesPerDay).toLocaleString() }} minutes/day, {{ date(rate.start) }}–{{ date(rate.end) }} UTC.
-      Assumes the same job runtime on GitHub. Holds workload, prices and exchange rate constant for five years. Charges the full hardware purchase and whole-machine power to CI. Excludes repairs, upgrades, resale value and my time. Public work reduces the billable share.
-    </p>
   </section>
 </template>
 
