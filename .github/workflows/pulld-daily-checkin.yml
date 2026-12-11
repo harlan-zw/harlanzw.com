@@ -1,0 +1,67 @@
+name: Pulld Daily Check-in
+
+on:
+  schedule:
+    - cron: '20 18 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: pulld-daily-checkin
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+jobs:
+  daily-checkin:
+    uses: harlan-zw/pulld/.github/workflows/automations.yml@v0
+    with:
+      routine: daily-checkin
+      state-key: daily-checkin
+      verify: pnpm test:run
+      script-env: |
+        CHECKIN_WHEN=changed
+      collect-command: |
+        set -euo pipefail
+        CHECKIN_DEPLOYMENT="$(node -e '
+          (async () => {
+            const accountId = process.env.CLOUDFLARE_ACCOUNT_ID
+            const token = process.env.CLOUDFLARE_API_TOKEN
+            if (!accountId || !token) return
+            const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/workers/scripts/harlanzw-com/deployments`, {
+              headers: { Authorization: `Bearer ${token}` },
+              signal: AbortSignal.timeout(15000),
+            })
+            if (!res.ok) {
+              console.error(`Cloudflare deployments API returned HTTP ${res.status}`)
+              return
+            }
+            const data = await res.json()
+            const deployments = Array.isArray(data?.result?.deployments) ? data.result.deployments : []
+            deployments.sort((a, b) => Date.parse(b.created_on || 0) - Date.parse(a.created_on || 0))
+            const latest = deployments[0]
+            const id = latest?.annotations?.["workers/message"] || latest?.versions?.[0]?.version_id || ""
+            process.stdout.write(id)
+          })().catch((err) => {
+            console.error(`Failed to resolve active Worker deployment: ${err instanceof Error ? err.message : String(err)}`)
+          })
+        ')"
+        export CHECKIN_DEPLOYMENT
+        if [ ! -f .nuxt/checkin/external.mjs ]; then
+          ./node_modules/.bin/nuxt-checkin prepare || true
+        fi
+        test -f .nuxt/checkin/external.mjs
+        rc=0
+        ./node_modules/.bin/nuxt-checkin --artifact .nuxt/checkin/external.mjs > .checkin.json || rc=$?
+        exit "$rc"
+    secrets:
+      PULLD_APP_PRIVATE_KEY: ${{ secrets.PULLD_APP_PRIVATE_KEY }}
+      collect-secrets: |
+        CHECKIN_TOKEN=${{ secrets.PULLD_CHECKIN_TOKEN }}
+        SENTRY_AUTH_TOKEN=${{ secrets.PULLD_SENTRY_READ_TOKEN }}
+        CLOUDFLARE_API_TOKEN=${{ secrets.PULLD_CLOUDFLARE_READ_TOKEN }}
+        CLOUDFLARE_ACCOUNT_ID=${{ secrets.PULLD_CLOUDFLARE_ACCOUNT_ID }}
