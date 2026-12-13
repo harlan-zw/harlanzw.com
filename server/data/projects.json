@@ -80,6 +80,11 @@
           "icon": "lucide:search"
         },
         {
+          "name": "gscdump",
+          "repo": "harlan-zw/gscdump",
+          "icon": "lucide:chart-bar"
+        },
+        {
           "name": "Harlan Agent Kit",
           "repo": "harlan-zw/harlan-agent-kit",
           "icon": "lucide:bot"
