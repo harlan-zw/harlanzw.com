@@ -91,6 +91,10 @@ export default defineNuxtConfig({
     // which breaks nitro's own cloudflare dev plugin (`getRequestURL` import).
     // Keep them on until Nuxt restores the presets.
     nitroAutoImports: true,
+    // Answer a path no page can match with a 404 before the app renders.
+    // A root catch-all page turns this off (NUXT_B4019), so content routes are
+    // scoped to `index.vue`, `[page].vue` and `blog/[...slug].vue`.
+    early404: true,
   },
 
   runtimeConfig: {
