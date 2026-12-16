@@ -56,17 +56,18 @@ minimumReleaseAgeExclude:
   - '@unhead/bundler@3.4.3 || 3.5.0'
   - '@unhead/vue@3.4.3 || 3.5.0'
   - '@nuxt/cli@4.0.0'
-  - '@nuxt/kit@4.6.0 || 4.7.0'
-  - '@nuxt/nitro-server@4.6.0 || 4.7.0'
-  - '@nuxt/schema@4.6.0 || 4.7.0'
-  - '@nuxt/vite-builder@4.6.0 || 4.7.0'
-  - '@nuxt/vite-server@4.6.0 || 4.7.0'
-  - nuxt@4.6.0 || 4.7.0
+  - '@nuxt/kit@4.6.0 || 4.7.0 || 5.0.0-alpha.0'
+  - '@nuxt/nitro-server@4.6.0 || 4.7.0 || 5.0.0-alpha.0'
+  - '@nuxt/schema@4.6.0 || 4.7.0 || 5.0.0-alpha.0'
+  - '@nuxt/vite-builder@4.6.0 || 4.7.0 || 5.0.0-alpha.0'
+  - '@nuxt/vite-server@4.6.0 || 4.7.0 || 5.0.0-alpha.0'
+  - nuxt@4.6.0 || 4.7.0 || 5.0.0-alpha.0
   - miniflare@5.20261006.2-beta
   - wrangler@4.150.0 || 4.151.3
   - '@nuxt/nitro-v3-server@4.7.0'
   - '@vercel/nft@1.11.12'
   - nitropack@2.14.0
+  - '@nuxt/nitro-compat@5.0.0-alpha.0'
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 262800
@@ -154,16 +155,28 @@ packages:
 
 overrides:
   '@nuxtjs/robots': 7.1.0
-  '@unhead/bundler@^3.0.0': 3.5.0
-  '@unhead/vue@^3.0.0': 3.5.0
+  '@unhead/bundler@^3.0.0': 3.5.5
+  '@unhead/vue@^3.0.0': 3.5.5
+  # Preserve the Markdown cache bypass on Nitro 3. See harlan-zw/nuxt-ai-ready#299.
+  nuxt-ai-ready: 3.7.0
   nuxt-site-config: 5.1.1
   nuxt-skew-protection: 2.0.7
   oxc-parser: ^0.147.0
-  unhead@^3.0.0: 3.5.0
+  unhead@^3.0.0: 3.5.5
   unplugin: ^3.3.0
   vite: ^8.2.2
   vue: 3.5.46
   vue-tsc@3.3.14>@vue/language-core: 3.3.13
+
+patchedDependencies:
+  # Temporary Nuxt 5 prerelease support until harlan-nuxt ships.
+  '@harlan-zw/comark-content@0.2.3': patches/@harlan-zw__comark-content@0.2.3.patch
+  '@harlan-zw/nuxt-checkin@0.4.1': patches/@harlan-zw__nuxt-checkin@0.4.1.patch
+  '@harlan-zw/nuxt-cloudflare@0.6.3': patches/@harlan-zw__nuxt-cloudflare@0.6.3.patch
+  '@harlan-zw/nuxt-dx@0.3.0': patches/@harlan-zw__nuxt-dx@0.3.0.patch
+  '@harlan-zw/nuxt-github-sponsors@0.2.1': patches/@harlan-zw__nuxt-github-sponsors@0.2.1.patch
+  '@harlan-zw/nuxt-sentry@0.3.2': patches/@harlan-zw__nuxt-sentry@0.3.2.patch
+  nuxt-ai-ready@3.7.0: patches/nuxt-ai-ready@3.7.0.patch
 
 allowBuilds:
   '@sentry/cli': true
@@ -217,8 +230,8 @@ catalog:
   h3: 2.0.8
   jsonc-parser: 3.3.1
 
-  nitro: 3.0.261103-rc
-  nuxt: 4.7.1
+  nitro: 3.0.261211-rc
+  nuxt: 5.0.0-alpha.0
   ofetch: ^1.5.1
   playwright-core: ^1.65.2
   shiki: ^4.6.1
@@ -227,6 +240,8 @@ catalog:
   # OG Image 7.0 uses the Unstorage 1 API.
   unstorage: ^1.17.6
   vitest: ^5.1.2
+  vue: 3.5.46
+  vue-router: 5.5.1
   vue-tsc: 3.4.1
   wrangler: ^4.151.3
   y-protocols: ^1.0.7

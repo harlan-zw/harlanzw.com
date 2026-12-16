@@ -1,0 +1,8 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -69,3 +69,3 @@
+ const module$1 = defineNuxtModule({
+-  meta: { name: "@harlan-zw/nuxt-checkin", configKey: "checkin", compatibility: { nuxt: "^4.6.0 || ^5.0.0" } },
++  meta: { name: "@harlan-zw/nuxt-checkin", configKey: "checkin", compatibility: { nuxt: "^4.6.0 || ^5.0.0-0" } },
+   setup(options, nuxt) {
