@@ -18,19 +18,19 @@ minimumReleaseAgeExclude:
   - '@mdream/rust-win32-arm64-msvc@2.0.3'
   - '@mdream/rust-win32-x64-msvc@2.0.3'
   - mdream@2.0.3
-  - '@harlan-zw/comark-content@0.1.5 || 0.2.0 || 0.2.2 || 0.2.3'
-  - '@harlan-zw/nuxt-checkin@0.4.0'
-  - '@harlan-zw/nuxt-cloudflare@0.5.0 || 0.5.2 || 0.5.3 || 0.6.1'
-  - '@harlan-zw/nuxt-dx@0.2.0 || 0.3.0'
-  - '@harlan-zw/nuxt-github-sponsors@0.1.4 || 0.2.0 || 0.2.1'
-  - '@harlan-zw/nuxt-sentry@0.3.0 || 0.3.2'
+  - '@harlan-zw/comark-content@0.1.5 || 0.2.0 || 0.2.2 || 0.2.3 || 0.3.1'
+  - '@harlan-zw/nuxt-checkin@0.4.0 || 0.4.3'
+  - '@harlan-zw/nuxt-cloudflare@0.5.0 || 0.5.2 || 0.5.3 || 0.6.1 || 0.6.4'
+  - '@harlan-zw/nuxt-dx@0.2.0 || 0.3.0 || 0.3.1'
+  - '@harlan-zw/nuxt-github-sponsors@0.1.4 || 0.2.0 || 0.2.1 || 0.2.2'
+  - '@harlan-zw/nuxt-sentry@0.3.0 || 0.3.2 || 0.3.4'
   - '@cloudflare/workers-types@5.20260826.1 || 5.20261014.1 || 5.20261021.1'
   - '@nuxt/icon@2.5.0'
   - sitemapd@0.2.2 || 0.2.3
   - eslint-plugin-harlanzw@0.20.0
-  - '@nuxtjs/robots@7.0.2 || 7.1.0'
+  - '@nuxtjs/robots@7.0.2 || 7.1.0 || 7.3.1'
   - '@nuxtjs/seo@6.0.1'
-  - '@nuxtjs/sitemap@9.1.0'
+  - '@nuxtjs/sitemap@9.1.0 || 9.4.1'
   - '@takumi-rs/core-darwin-arm64@2.15.1 || 2.17.1'
   - '@takumi-rs/core-darwin-x64@2.15.1 || 2.17.1'
   - '@takumi-rs/core-linux-arm64-gnu@2.15.1 || 2.17.1'
@@ -49,7 +49,7 @@ minimumReleaseAgeExclude:
   - nuxt-seo-utils@9.0.1 || 9.1.1
   - nuxt-site-config-kit@5.0.3 || 5.0.4 || 5.1.1
   - nuxt-site-config@5.0.3 || 5.0.4 || 5.1.1
-  - nuxt-skew-protection@2.0.2 || 2.0.6 || 2.0.7
+  - nuxt-skew-protection@2.0.2 || 2.0.6 || 2.0.7 || 2.1.1
   - nuxtseo-shared@6.0.2
   - site-config-stack@5.0.3 || 5.0.4 || 5.1.1
   - unhead@3.4.3 || 3.5.0
@@ -157,13 +157,14 @@ packages:
   - tools/typecheck
 
 overrides:
-  '@nuxtjs/robots': 7.1.0
+  '@nuxtjs/robots': 7.3.1
+  '@nuxtjs/sitemap': 9.4.1
   '@unhead/bundler@^3.0.0': 3.5.5
   '@unhead/vue@^3.0.0': 3.5.5
   # Preserve the Markdown cache bypass on Nitro 3. See harlan-zw/nuxt-ai-ready#299.
   nuxt-ai-ready: 3.7.0
   nuxt-site-config: 5.1.1
-  nuxt-skew-protection: 2.0.7
+  nuxt-skew-protection: 2.1.1
   oxc-parser: ^0.147.0
   unhead@^3.0.0: 3.5.5
   unplugin: ^3.3.0
@@ -172,17 +173,7 @@ overrides:
   vue-tsc@3.3.14>@vue/language-core: 3.3.13
 
 patchedDependencies:
-  # Temporary Nuxt 5 prerelease support until harlan-nuxt ships.
-  '@harlan-zw/comark-content@0.2.3': patches/@harlan-zw__comark-content@0.2.3.patch
-  '@harlan-zw/nuxt-checkin@0.4.1': patches/@harlan-zw__nuxt-checkin@0.4.1.patch
-  '@harlan-zw/nuxt-cloudflare@0.6.3': patches/@harlan-zw__nuxt-cloudflare@0.6.3.patch
-  '@harlan-zw/nuxt-dx@0.3.0': patches/@harlan-zw__nuxt-dx@0.3.0.patch
-  '@harlan-zw/nuxt-github-sponsors@0.2.1': patches/@harlan-zw__nuxt-github-sponsors@0.2.1.patch
-  '@harlan-zw/nuxt-sentry@0.3.2': patches/@harlan-zw__nuxt-sentry@0.3.2.patch
-  # Backport nuxt-modules/robots#411 and nuxt-modules/sitemap#783 until release.
-  '@nuxtjs/robots@7.1.0': patches/@nuxtjs__robots@7.1.0.patch
-  '@nuxtjs/sitemap@9.2.0': patches/@nuxtjs__sitemap@9.2.0.patch
-  '@nuxtjs/sitemap@9.4.0': patches/@nuxtjs__sitemap@9.4.0.patch
+  # Backport harlan-zw/nuxt-ai-ready#299 until release.
   nuxt-ai-ready@3.7.0: patches/nuxt-ai-ready@3.7.0.patch
 
 allowBuilds:
@@ -195,12 +186,12 @@ allowBuilds:
 catalog:
   '@antfu/eslint-config': ^9.5.1
   '@cloudflare/workers-types': 5.20261205.1
-  '@harlan-zw/comark-content': 0.2.3
-  '@harlan-zw/nuxt-checkin': 0.4.1
-  '@harlan-zw/nuxt-cloudflare': 0.6.3
-  '@harlan-zw/nuxt-dx': 0.3.0
-  '@harlan-zw/nuxt-github-sponsors': 0.2.1
-  '@harlan-zw/nuxt-sentry': 0.3.2
+  '@harlan-zw/comark-content': 0.3.1
+  '@harlan-zw/nuxt-checkin': 0.4.3
+  '@harlan-zw/nuxt-cloudflare': 0.6.4
+  '@harlan-zw/nuxt-dx': 0.3.1
+  '@harlan-zw/nuxt-github-sponsors': 0.2.2
+  '@harlan-zw/nuxt-sentry': 0.3.4
   '@iconify-json/carbon': ^1.2.30
   '@iconify-json/emojione-v1': ^1.2.3
   '@iconify-json/ic': ^1.2.4
