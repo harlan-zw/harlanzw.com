@@ -11,7 +11,7 @@ type QueryPage = (path: string) => Promise<SitePage | null>
  * payload is keyed from that bare path. Cloudflare still serves the directory
  * form, so `/blog/post/` hydrates with the key `page:/blog/post/`, misses the
  * prerendered `page:/blog/post` entry, queries a path no document owns, and
- * renders a fatal 404 from `[...all].vue`.
+ * renders a fatal 404 from `ContentPage`.
  */
 export function normalizeContentPath(path: string): string {
   const withoutTrailingSlash = path.replace(/\/+$/, '')
