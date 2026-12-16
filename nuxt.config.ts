@@ -4,9 +4,6 @@ import { site } from './shared/site.ts'
 
 export default defineNuxtConfig({
   checkin: { external: externalCheckin },
-  future: {
-    compatibilityVersion: 5,
-  },
 
   features: {
     devLogs: false,
@@ -86,11 +83,6 @@ export default defineNuxtConfig({
   experimental: {
     checkOutdatedBuildInterval: 5 * 60 * 1000,
     ssrStreaming: true,
-    strictRouteTypes: true,
-    // Nuxt 4.6.2 empties nitro auto-import presets under compatibilityVersion 5,
-    // which breaks nitro's own cloudflare dev plugin (`getRequestURL` import).
-    // Keep them on until Nuxt restores the presets.
-    nitroAutoImports: true,
     // Answer a path no page can match with a 404 before the app renders.
     // A root catch-all page turns this off (NUXT_B4019), so content routes are
     // scoped to `index.vue`, `[page].vue` and `blog/[...slug].vue`.
