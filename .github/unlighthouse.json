@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "profile": "html-mobile-v2",
+  "repository": "harlan-zw/harlanzw.com",
+  "revision": "fa43d871f7b4d8b97a3ab33044ea4b25131cc10f",
+  "pages": [
+    {
+      "path": "/",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": true,
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    },
+    {
+      "path": "/blog",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": true,
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    },
+    {
+      "path": "/projects",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": true,
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    }
+  ]
+}
