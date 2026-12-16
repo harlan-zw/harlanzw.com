@@ -20,10 +20,13 @@ New Markdown at the repository root is an error. Identity and filters only.
 
 - Ship the app and `www` redirect together. See the [deploy workflow](.github/workflows/ci.yml) and [package scripts](package.json).
 
-- **Content is the source of pages.** `app/pages/[...all].vue` renders everything from
-  `content/`, where the numeric filename prefix sets order. Adding a production route means
-  adding content, not a page component. `experimental.vue` is the one exception: an isolated
-  canvas prototype with its own dark palette, and not a template for production routes.
+- **Content is the source of pages.** `app/components/ContentPage.vue` renders every document
+  in `content/`, where the numeric filename prefix sets order. Three thin pages mount it:
+  `index.vue` for `/`, `[page].vue` for one segment, and `blog/[...slug].vue` for `/blog/**`.
+  A new top-level document or blog post needs no page component. A content folder outside
+  `blog/` needs its own scoped page. Never add a root catch-all page: it turns off
+  `experimental.early404`. `experimental.vue` is the one exception: an isolated canvas
+  prototype with its own dark palette, and not a template for production routes.
 - **`ssrStreaming` and Nuxt 5 compatibility are on ahead of the Nuxt 5 release.** A rendering
   bug here may be the compat flag, not the code. Check against `compatibilityVersion: 4`
   before blaming a component.

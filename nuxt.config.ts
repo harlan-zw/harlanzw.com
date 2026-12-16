@@ -81,9 +81,12 @@ export default defineNuxtConfig({
   },
 
   experimental: {
-    early404: false,
     checkOutdatedBuildInterval: 5 * 60 * 1000,
     ssrStreaming: true,
+    // Answer a path no page can match with a 404 before the app renders.
+    // A root catch-all page turns this off (NUXT_B4019), so content routes are
+    // scoped to `index.vue`, `[page].vue` and `blog/[...slug].vue`.
+    early404: true,
   },
 
   runtimeConfig: {
