@@ -42,7 +42,7 @@ minimumReleaseAgeExclude:
   - '@takumi-rs/core@2.15.1 || 2.17.1'
   - '@takumi-rs/helpers@2.15.1 || 2.17.1'
   - '@takumi-rs/wasm@2.15.1 || 2.17.1'
-  - nuxt-ai-ready@3.5.0 || 3.6.2
+  - nuxt-ai-ready@3.5.0 || 3.6.2 || 3.7.1
   - nuxt-link-checker@6.0.1
   - nuxt-og-image@7.0.4 || 7.2.1
   - nuxt-schema-org@7.0.1 || 7.1.2
@@ -162,7 +162,7 @@ overrides:
   '@unhead/bundler@^3.0.0': 3.5.5
   '@unhead/vue@^3.0.0': 3.5.5
   # Preserve the Markdown cache bypass on Nitro 3. See harlan-zw/nuxt-ai-ready#299.
-  nuxt-ai-ready: 3.7.0
+  nuxt-ai-ready: 3.7.1
   nuxt-site-config: 5.1.1
   nuxt-skew-protection: 2.1.1
   oxc-parser: ^0.147.0
@@ -171,10 +171,6 @@ overrides:
   vite: ^8.2.2
   vue: 3.5.46
   vue-tsc@3.3.14>@vue/language-core: 3.3.13
-
-patchedDependencies:
-  # Backport harlan-zw/nuxt-ai-ready#299 until release.
-  nuxt-ai-ready@3.7.0: patches/nuxt-ai-ready@3.7.0.patch
 
 allowBuilds:
   '@sentry/cli': true
