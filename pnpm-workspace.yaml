@@ -29,7 +29,7 @@ minimumReleaseAgeExclude:
   - sitemapd@0.2.2 || 0.2.3
   - eslint-plugin-harlanzw@0.20.0
   - '@nuxtjs/robots@7.0.2 || 7.1.0 || 7.3.1'
-  - '@nuxtjs/seo@6.0.1'
+  - '@nuxtjs/seo@6.0.1 || 6.2.1'
   - '@nuxtjs/sitemap@9.1.0 || 9.4.1'
   - '@takumi-rs/core-darwin-arm64@2.15.1 || 2.17.1'
   - '@takumi-rs/core-darwin-x64@2.15.1 || 2.17.1'
@@ -44,9 +44,9 @@ minimumReleaseAgeExclude:
   - '@takumi-rs/wasm@2.15.1 || 2.17.1'
   - nuxt-ai-ready@3.5.0 || 3.6.2 || 3.7.1
   - nuxt-link-checker@6.0.1
-  - nuxt-og-image@7.0.4 || 7.2.1
+  - nuxt-og-image@7.0.4 || 7.2.1 || 7.4.1
   - nuxt-schema-org@7.0.1 || 7.1.2
-  - nuxt-seo-utils@9.0.1 || 9.1.1
+  - nuxt-seo-utils@9.0.1 || 9.1.1 || 9.2.1
   - nuxt-site-config-kit@5.0.3 || 5.0.4 || 5.1.1
   - nuxt-site-config@5.0.3 || 5.0.4 || 5.1.1
   - nuxt-skew-protection@2.0.2 || 2.0.6 || 2.0.7 || 2.1.1
@@ -163,7 +163,7 @@ overrides:
   '@unhead/vue@^3.0.0': 3.5.5
   # Preserve the Markdown cache bypass on Nitro 3. See harlan-zw/nuxt-ai-ready#299.
   nuxt-ai-ready: 3.7.1
-  nuxt-site-config: 5.1.1
+  nuxt-site-config: 5.2.0
   nuxt-skew-protection: 2.1.1
   oxc-parser: ^0.147.0
   unhead@^3.0.0: 3.5.5
@@ -205,7 +205,7 @@ catalog:
   '@nuxt/test-utils': ^4.4.0
   '@nuxt/ui': ^4.13.1
   '@nuxtjs/html-validator': ^2.1.0
-  '@nuxtjs/seo': ^6.1.0
+  '@nuxtjs/seo': ^6.2.1
   '@sentry/cli': ^3.8.2
   '@sentry/nuxt': ^11.22.0
   '@takumi-rs/core': ^2.22.1
