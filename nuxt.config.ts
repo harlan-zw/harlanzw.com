@@ -376,3 +376,5 @@ export default defineNuxtConfig({
     enabled: true,
   },
 })
+
+// Keep the rendered pages unchanged for the Unlighthouse baseline check.
