@@ -21,8 +21,12 @@ jobs:
       actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      html-report: ${{ steps.unlighthouse.outputs.html-report }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -65,6 +69,34 @@ jobs:
           pnpm exec wrangler check startup --outfile "$RUNNER_TEMP/worker-startup.cpuprofile"
           pnpm exec wrangler deploy --dry-run
           pnpm exec wrangler deploy --config wrangler.www.jsonc --dry-run
+
+      - name: Compare prerendered pages with Unlighthouse
+        if: github.event_name == 'pull_request'
+        id: unlighthouse
+        uses: harlan-zw/unlighthouse/packages/github-action@7122f8097a11643c0c54726eb9437fddf9e71ff8
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          build-dir: .output/public
+          baseline: .github/unlighthouse.json
+
+  unlighthouse-comment:
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.validate.outputs.html-report != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    continue-on-error: true
+    permissions:
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: harlan-zw/unlighthouse/packages/github-action/comment@7122f8097a11643c0c54726eb9437fddf9e71ff8
+        with:
+          check: 'true'
+          report: ${{ needs.validate.outputs.html-report }}
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
