@@ -6,3 +6,10 @@ diff --git a/dist/module.mjs b/dist/module.mjs
 -    compatibility: { nuxt: "^4.6.0 || ^5.0.0" }
 +    compatibility: { nuxt: "^4.6.0 || ^5.0.0-0" }
    },
+@@ -102,5 +102,5 @@
+     nuxt.hook("nitro:init", (nitro2) => {
+       const guardBuild = (instance) => {
+-        instance.hooks.hook("rollup:before", (server) => {
++        instance.hooks.hook("build:before", (server) => {
+           const protect = (runtimeConfig2) => {
+             Object.defineProperty(runtimeConfig2, "toJSON", {

@@ -179,6 +179,10 @@ patchedDependencies:
   '@harlan-zw/nuxt-dx@0.3.0': patches/@harlan-zw__nuxt-dx@0.3.0.patch
   '@harlan-zw/nuxt-github-sponsors@0.2.1': patches/@harlan-zw__nuxt-github-sponsors@0.2.1.patch
   '@harlan-zw/nuxt-sentry@0.3.2': patches/@harlan-zw__nuxt-sentry@0.3.2.patch
+  # Backport nuxt-modules/robots#411 and nuxt-modules/sitemap#783 until release.
+  '@nuxtjs/robots@7.1.0': patches/@nuxtjs__robots@7.1.0.patch
+  '@nuxtjs/sitemap@9.2.0': patches/@nuxtjs__sitemap@9.2.0.patch
+  '@nuxtjs/sitemap@9.4.0': patches/@nuxtjs__sitemap@9.4.0.patch
   nuxt-ai-ready@3.7.0: patches/nuxt-ai-ready@3.7.0.patch
 
 allowBuilds:

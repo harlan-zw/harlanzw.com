@@ -81,6 +81,7 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    early404: false,
     checkOutdatedBuildInterval: 5 * 60 * 1000,
     ssrStreaming: true,
   },
