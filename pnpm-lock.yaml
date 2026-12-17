@@ -13,8 +13,8 @@ catalogs:
       specifier: 5.20261205.1
       version: 5.20261205.1
     '@harlan-zw/comark-content':
-      specifier: 0.3.1
-      version: 0.3.1
+      specifier: 0.3.2
+      version: 0.3.2
     '@harlan-zw/nuxt-checkin':
       specifier: 0.4.3
       version: 0.4.3
@@ -228,7 +228,7 @@ importers:
         version: 5.20261205.1
       '@harlan-zw/comark-content':
         specifier: 'catalog:'
-        version: 0.3.1(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(nuxt@5.0.0-alpha.0(db36bdd8f22cf8bdcf807e4a04fce981))(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))(vue@3.5.46(typescript@6.0.3))
+        version: 0.3.2(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(nuxt@5.0.0-alpha.0(db36bdd8f22cf8bdcf807e4a04fce981))(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))(vue@3.5.46(typescript@6.0.3))
       '@harlan-zw/nuxt-checkin':
         specifier: 'catalog:'
         version: 0.4.3(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(nuxt@5.0.0-alpha.0(db36bdd8f22cf8bdcf807e4a04fce981))(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))
@@ -865,8 +865,8 @@ packages:
     peerDependencies:
       vue: 3.5.46
 
-  '@harlan-zw/comark-content@0.3.1':
-    resolution: {integrity: sha512-R3P1i7esFwXI7xZsYQhozmBmYCP7PshQUZ34TDzaHo2gFS6mhh7THS51aXlhWTfaHpqFSkBqnC6gs6ZkWm2LVQ==}
+  '@harlan-zw/comark-content@0.3.2':
+    resolution: {integrity: sha512-ARo3ESdTj6mG+QxqA/4CXslQHMsdqIMLV83mXIb95gKG06cDU77aSc0mEtLTDDx8ru+6/QK1eXs0KuPpQzQX8A==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       nuxt: ^4.6.0 || ^5.0.0-0
@@ -7823,7 +7823,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.46(typescript@6.0.3)
 
-  '@harlan-zw/comark-content@0.3.1(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(nuxt@5.0.0-alpha.0(db36bdd8f22cf8bdcf807e4a04fce981))(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))(vue@3.5.46(typescript@6.0.3))':
+  '@harlan-zw/comark-content@0.3.2(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(nuxt@5.0.0-alpha.0(db36bdd8f22cf8bdcf807e4a04fce981))(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@comark/plugin-rangi': 0.10.0
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.147.0)(rolldown@1.3.4)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.71.0)(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1)))
@@ -8982,7 +8982,7 @@ snapshots:
       magic-string: 1.4.5
       ofetch: 1.5.1
       oxc-walker: 1.1.1(@oxc-project/types@0.160.0)(oxc-parser@0.147.0)(rolldown@1.3.4)
-      package-manager-detector: 1.9.0
+      package-manager-detector: 1.10.0
       pathe: 2.0.3
       perfect-debounce: 2.1.0
       radix3: 1.1.2

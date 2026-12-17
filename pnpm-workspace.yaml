@@ -18,7 +18,7 @@ minimumReleaseAgeExclude:
   - '@mdream/rust-win32-arm64-msvc@2.0.3'
   - '@mdream/rust-win32-x64-msvc@2.0.3'
   - mdream@2.0.3
-  - '@harlan-zw/comark-content@0.1.5 || 0.2.0 || 0.2.2 || 0.2.3 || 0.3.1'
+  - '@harlan-zw/comark-content@0.1.5 || 0.2.0 || 0.2.2 || 0.2.3 || 0.3.1 || 0.3.2'
   - '@harlan-zw/nuxt-checkin@0.4.0 || 0.4.3'
   - '@harlan-zw/nuxt-cloudflare@0.5.0 || 0.5.2 || 0.5.3 || 0.6.1 || 0.6.4'
   - '@harlan-zw/nuxt-dx@0.2.0 || 0.3.0 || 0.3.1'
@@ -182,7 +182,7 @@ allowBuilds:
 catalog:
   '@antfu/eslint-config': ^9.5.1
   '@cloudflare/workers-types': 5.20261205.1
-  '@harlan-zw/comark-content': 0.3.1
+  '@harlan-zw/comark-content': 0.3.2
   '@harlan-zw/nuxt-checkin': 0.4.3
   '@harlan-zw/nuxt-cloudflare': 0.6.4
   '@harlan-zw/nuxt-dx': 0.3.1
