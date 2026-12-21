@@ -29,7 +29,7 @@ Are you in the club? Run the following in your component folder:
 
 ```shell
 # cd app/components
-COMPONENTS=$(ls -lR **/*.vue | wc -l) && echo -e "You have ${COMPONENTS} components."
+COMPONENTS=$(find . -type f -name '*.vue' | wc -l) && echo "You have ${COMPONENTS} components."
 ```
 
 ### Problems you may have
