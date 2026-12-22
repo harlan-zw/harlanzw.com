@@ -25,7 +25,7 @@ Just remember that the migration process will take some time, patience, and pers
 
 But hey, at least you'll learn a bunch.
 
-And if you're just looking to upgrade some modules, I've written an [upgrade guide](#2-modules) for 23 of them.
+And if you're just looking to upgrade some modules, I've written an [upgrade guide](#_2-modules) for 23 of them.
 
 Let's do this!
 
@@ -211,7 +211,7 @@ Having hard dependencies in your project that aren't compatible with Nuxt 3 / Vu
 
 You should go through all your node dependencies, checking the following:
 - Vue plugin: Supports Vue 3
-- Nuxt module: Supports Nuxt 3 or has an upgrade path. See [Migration - 2. modules](#2-modules) and the [Nuxt 3 modules](https://nuxt.com/modules).
+- Nuxt module: Supports Nuxt 3 or has an upgrade path. See [Migration - 2. modules](#_2-modules) and the [Nuxt 3 modules](https://nuxt.com/modules).
 - Other: Scan with [bundlephobia](https://bundlephobia.com/) to find ESM support / alternatives. You can use CJS dependencies, but you'll need to [transpile](https://nuxt.com/docs/guide/concepts/esm#transpiling-libraries) them.
 
 This is a good opportunity
