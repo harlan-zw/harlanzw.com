@@ -284,13 +284,13 @@ module.exports = function loader(source) {
 }
 ```
 
-The `source` variable is the output of the vue-loader, the [Output: App.vue](#output-app-vue).
+The `source` variable is the output of the vue-loader, the [Output: App.vue](#output-appvue).
 
 Here we can now change anything about how our components work by modifying the vue-loader output.
 
 ### Step 2. Dumb Compile-Time Import
 
-As a proof of concept, let's try to import the `HelloWorld.vue` component so our [New App.vue](#new-app-vue) works.
+As a proof of concept, let's try to import the `HelloWorld.vue` component so our [New App.vue](#new-appvue) works.
 
 At this stage, we can just append the import code on to the `source`.
 
