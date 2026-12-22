@@ -87,8 +87,10 @@ throw an error if it is invalid.
 
 ### Use Client Only Components
 
-If you notice that the error is coming from a component that is only needed on the client-side, you can wrap it with `<client-only>` component, alternatively.
-you can prefix your component name with `.client.vue`. For example `MyWidget.client.vue`.
+If a component only needs to run in the browser, you can wrap it in `<client-only>`.
+
+If Nuxt auto-imports the component, you can use the `.client` suffix instead.
+For example, rename `MyWidget.vue` to `MyWidget.client.vue`.
 
 This is quite common components which use code coming from a third-party library. For example, a component which uses a Google Maps library.
 
