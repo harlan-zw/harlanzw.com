@@ -287,6 +287,8 @@ components/
 |- shared/
 |-- Img/
 |--- FImgAvatar.vue # Users photos
+|-- Form/
+|--- FForm.vue # Wraps form fields
 |-- Field/
 |--- FFieldWYSIWYG.vue # Comment box for posts
 |-- Card/
@@ -302,7 +304,7 @@ components/
     :key="post.id"
     :post="post"
   />
-  <f-thread-reply @submit="addPost" />
+  <f-thread-form-reply @submit="addPost" />
 </template>
 ```
 
