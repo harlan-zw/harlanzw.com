@@ -298,7 +298,7 @@ components/
 ```vue [FThread.vue]
 <template>
   <f-thread-post
-    v-for="posts as post"
+    v-for="post in posts"
     :key="post.id"
     :post="post"
   />
