@@ -139,7 +139,10 @@ components/
 |--- HFieldCheckbox.vue
 ```
 
-You can then create conventions that components in a namespace should follow. For example these components should all have a `:value` prop and `$emit('input', value)`.
+You can then create conventions that components in a namespace should follow. For example, every `Field` component should support `v-model` the same way.
+
+In Vue 3, accept a `modelValue` prop and call `$emit('update:modelValue', value)` when the field changes.
+In Vue 2, the default is a `value` prop and `$emit('input', value)`.
 
 #### Class (optional)
 > Component names should start with the highest-level (often most general) words and end with descriptive modifying words.
