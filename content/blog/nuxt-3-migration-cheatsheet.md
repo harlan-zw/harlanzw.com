@@ -537,32 +537,19 @@ Official support is coming soon. You can use [nuxt-alt/vuetify](https://github.c
 
 #### @nuxtjs/device
 
-Not supporting Nuxt 3.
+Version 3 supports Nuxt 3. Run `npm install -D @nuxtjs/device@3` and add it to your modules.
 
-Create your own plugin to detect the device instead, you can use the [ua-parser-js](https://github.com/faisalman/ua-parser-js) package directly.
-
-```ts [composables/useDevice.ts]
-import UAParser from 'ua-parser-js'
-
-export function useDevice() {
-  const parser = new UAParser()
-  const { os, browser, device } = parser.getResult()
-
-  return {
-    os,
-    browser,
-    device,
-    isMobile: device.type === 'mobile',
-    isDesktop: device.type === 'desktop',
-    isTablet: device.type === 'tablet',
-    // etc
-  }
-}
+```ts [nuxt.config.ts]
+export default defineNuxtConfig({
+  modules: ['@nuxtjs/device'],
+})
 ```
 
+The module reads the request headers on the server and the browser’s user agent on the client.
+
 ```vue [pages/index.vue]
-<script lang="ts" setup>
-const { isDesktop, browser } = useDevice()
+<script setup lang="ts">
+const { isDesktop, isMobile, isTablet } = useDevice()
 </script>
 ```
 
@@ -812,8 +799,9 @@ Migrate everything to TypeScript
 #tip
 Nuxt 3 is TypeScript first, it is the best practice to have all of your code in TypeScript.
 
-If you're using the Options API, you can simply add `lang="ts"` to your Vue SFCs. Otherwise, if you are using the options API, you
-can make use of the `defineNuxtComponent` function.
+If you use `<script setup>`, change the opening tag to `<script setup lang="ts">`.
+
+With the Options API, add `lang="ts"` to the script block. Wrap the options in `defineNuxtComponent` so TypeScript can infer the props on `this`.
 
 ```vue [components/MyComponent.vue]
 <script lang="ts">
