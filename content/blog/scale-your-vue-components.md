@@ -65,6 +65,9 @@ module.exports = {
 }
 ```
 
+The examples below use Vue 3, which allows multiple root elements.
+In Vue 2, wrap those elements in a single `<div>` inside `<template>`.
+
 ### Rule 2. Use a component naming convention
 
 The bane of developers lives: how to name something.
