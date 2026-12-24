@@ -320,11 +320,13 @@ any imports.
 
 The first step in making it smarter is we need to create a map of the components files we want to automatically import.
 
-We recursively iterate over the components folder and do some mapping.
+Install `globby` with `npm install -D globby@11` for this CommonJS loader.
+We scan the components folder recursively. Give each component a unique PascalCase filename, even across subfolders.
 
 ```js [a. Scan components]
 const base = './src/components/'
-const fileComponents = (await globby('*.vue', { cwd: base })).map((c) => {
+this.addContextDependency(path.resolve(base))
+const fileComponents = (await globby('**/*.vue', { cwd: base })).map((c) => {
   const name = path.parse(c).name
   const shortPath = path.resolve(base).replace(path.resolve('./src'), '@')
   return {
@@ -360,8 +362,7 @@ With our freshly compiled template, we need to match the components we found in 
 from [a. Scan Components](#a-scan-components).
 
 ```js [c. Match making]
-const matches = []
-componentTags.forEach(tag => matches.push(first(filter(fileComponents, c => c.name === tag))))
+const matches = fileComponents.filter(c => componentTags.includes(c.name))
 // [ { name: 'HelloWorld', import: 'import HelloWorld from "@/components/HelloWorld.vue"' } ]
 ```
 
@@ -401,8 +402,6 @@ a new component and then use it straight away, make sure you use PascalCase.
 const fs = require('node:fs')
 const path = require('node:path')
 const globby = require('globby')
-const filter = require('lodash/filter')
-const first = require('lodash/first')
 
 module.exports = async function loader(source) {
   // only run for the non-query requests
@@ -411,7 +410,8 @@ module.exports = async function loader(source) {
 
   // a. Scan components
   const base = './src/components/'
-  const fileComponents = (await globby('*.vue', { cwd: base })).map((c) => {
+  this.addContextDependency(path.resolve(base))
+  const fileComponents = (await globby('**/*.vue', { cwd: base })).map((c) => {
     const name = path.parse(c).name
     const shortPath = path.resolve(base).replace(path.resolve('./src'), '@')
     return {
@@ -431,8 +431,7 @@ module.exports = async function loader(source) {
   const componentTags = template.ast.components
 
   // c. Match making
-  const matches = []
-  componentTags.forEach(tag => matches.push(first(filter(fileComponents, c => c.name === tag))))
+  const matches = fileComponents.filter(c => componentTags.includes(c.name))
 
   // d. Insert the new dynamic imports
   if (!matches.length)
@@ -472,16 +471,8 @@ we are running our loader after the `vue-loader`, that means this compilation ha
 This means that by using this feature, we are potentially **doubling our component build time**. Which affects the hot module
 replacement speed, the web-dev-server boot-time and the production build time.
 
-Saying that certain optimisations can and are made. Loader output can be cached with one line, so unless we change a file
-we don't need to recompile it.
-
-```js [imports-loaders.js]
-// ...
-module.exports = async function loader(source) {
-  this.cache()
-  // ...
-}
-```
+Webpack treats loader results as cacheable by default. Our loader also depends on the contents of `src/components`.
+Calling `this.addContextDependency(path.resolve(base))` tells webpack to watch that folder for changes.
 
 For Vue 3 there may be a new way to optimise this feature. I've based the proof of concept on how the existing Vue 2 plugins work.
 
