@@ -316,7 +316,7 @@ components/
       <span>{{ post.author.name }}</span>
       <span>{{ post.publishedAgo }}</span>
     </div>
-    <div class="p-3 border-b-2 border-gray-500 prose" v-html="post.content" />
+    <div class="p-3 border-b-2 border-gray-500 prose">{{ post.content }}</div>
     <div class="p-3">
       <f-button-upvote
         :upvotes="post.upvotes"
