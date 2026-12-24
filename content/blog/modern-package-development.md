@@ -241,18 +241,6 @@ group('/api', () => {
     })
   })
 
-  get('__launch', () => {
-    const { file } = useQuery<{ file: string }>()
-    if (!file) {
-      setStatusCode(400)
-      return false
-    }
-    const path = file.replace(resolvedConfig.root, '')
-    const resolved = join(resolvedConfig.root, path)
-    logger.info(`Launching file in editor: \`${path}\``)
-    launch(resolved)
-  })
-
   get('ws', req => ws.serve(req))
 
   get('reports', () => {
