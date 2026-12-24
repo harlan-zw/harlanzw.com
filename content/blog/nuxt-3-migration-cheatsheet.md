@@ -568,14 +568,12 @@ const { isDesktop, browser } = useDevice()
 
 Not supporting Nuxt 3.
 
-Create your own plugin to use Moment instead.
+Install `moment-timezone` with `npm install moment-timezone`. It includes the time zone API and uses English by default.
 
 ```ts [plugins/moment.ts]
-import moment from 'moment'
-import 'moment/locale/en'
+import moment from 'moment-timezone'
 
-export default defineNuxtPlugin((nuxtApp) => {
-  moment.locale('en')
+export default defineNuxtPlugin(() => {
   moment.tz.setDefault('UTC')
   return {
     provide: {
