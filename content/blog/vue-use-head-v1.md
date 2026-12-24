@@ -159,7 +159,7 @@ useHead({
 When using the htmlAttrs or bodyAttrs options, you can use the class attribute to add classes to the html or body elements.
 
 ```ts
-const darkMode = false
+const darkMode = true
 useHead({
   htmlAttrs: {
     class: {
