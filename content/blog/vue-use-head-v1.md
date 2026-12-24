@@ -143,7 +143,7 @@ useHead({
     class: 'my-class',
   },
 })
-// we don't want that class to be on a specific page, instead we want a new class
+// Add a class for this page and keep my-class.
 useHead({
   htmlAttrs: {
     class: 'another-class',
