@@ -219,10 +219,10 @@ Lets you render tags on the server only. This has the same API as `useHead`.
 
 ```ts
 useServerHead({
-  scripts: [
+  script: [
     {
-      // this wouldn't work on the client, so we use useServerHead
-      src: import('~/assets/my-script.js?url'),
+      // Put the file in public/my-script.js
+      src: '/my-script.js',
     }
   ]
 })

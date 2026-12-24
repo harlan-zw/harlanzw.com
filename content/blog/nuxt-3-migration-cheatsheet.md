@@ -516,6 +516,8 @@ Instead, you can use:
 
 Alternatively, create your own robots.txt file at `public/robots.txt`.
 
+Both examples below block crawlers from the entire site. If your site is public, keep your existing crawl rules instead.
+
 ```text [public/robots.txt]
 User-agent: *
 Disallow: /
@@ -835,11 +837,9 @@ export default defineNuxtComponent({
 Load static assets from an absolute path
 
 #tip
-In Nuxt 2 it was common to load everything from `~/assets`, however with Nuxt 3 the default is to use absolute paths.
+Put images you want to serve unchanged in `public`. For example, load `public/images/logo.png` from `/images/logo.png`.
 
-This way the bundler does not need to parse them. This will save you time when migrating and improve your build performance.
-
-Simply move images which aren't going to change to `static` and load them from `/` instead of `~/assets`.
+Keep images in `~/assets` if you want the bundler to process them.
 ::
 
 ::checkbox
